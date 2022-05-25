@@ -21,9 +21,16 @@ After the connection, the client subscribes to destinations on the client side. 
 These destinations start with `/topic/...`, and generally identify that the server openly broadcasts information to all users. For example, the ladder-heartbeat and new chat-messages. But while the client subscribes to the destination, the TopicSubscriptionInterceptor can check the prerequisites for that topic and deny the user access by canceling the subscription. 
 
 ### Queue - Destinations
-These destinations start with `/queue/...`, and generally identify that the server privately sends information back to the user. Generally these either natively identify the user by their UserPrincipal, or get identified by their account-uuid to send private events.
+These destinations start with `/queue/...`, and generally identify that the server privately sends information back to the user. Generally these either natively identify the user by their UserPrincipal, or get identified by their account-uuid to send private events. We decide in this project between stomp-native private channels, and pseudo-private channel.
 
+#### stomp-private
 If the client targets a queue destination, it is not any different from the topic destination, to be able to receive the data privately, the destination must be derived to `/user/queue/...`, for stomp to setup the private channel
+
+#### pseudo-private
+Since you can use `/topic/...` as a way to target destinations publicly, we can use the `/topic/{uuid}/...` to target a channel group that only the user with his uuid has access too. We then broadcast private information to that message and only the user with the given uuid can receive them, since they are the only one connected to that destination. 
+
+The stomp-private destinations are commonly used to be able to react to a message, since you can use the UserPrincipal to target that specific channel, which you commonly have access to in the controller-classes.
+The pseudo-private destinations are used if there are regular/irregular updates about events, that are not meant for public to see and don't need the UserPrincipal, since the uuid of the account is enough to target that specific client.
 
 ### App - Destinations
 These destinations start with `/app/...`, and identify that the server accepts messages here. This means that the user cannot subscribe and listen to these destinations, but send information to them, like chat-messages or game-events.
