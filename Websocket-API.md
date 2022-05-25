@@ -35,9 +35,15 @@ For better understanding i recommend the entire chapter 4.4 of the Spring Web so
 
 ### WSMessage
 
-Generally the API takes one type of Messages that's called a WSMessage. The WSMessage can have be #
+Generally the API takes one type of Messages that's called a variation of WSMessage. The basis is the `WSEmptyMessage` that only contains the uuid of the account, sending the message. If you add content like a message to it, you get a `WSMessage`, and if this message also contains metadata, like the mentioning of another user, you can use the `WSMetaMessage`. 
+Each of these messages also has an observed version of itself (`WSEmptyObservedMessage`, `WSObservedMessage`) that also contains the user-generated event to check for illicit activities.
+
+Most of the fields in the Message Classes are Strings, since the backend doesn't need access to the message itself, but just needs to save and redistribute it. The same counts for the event and the metadata of the message.
 
 ### WSMessageAnswer
+
+This is generally used to send messages back to the client. Since most of the answers are generated directly in combination of the call, we use an `HttpStatus` to signal if the message was well received or if there were any problems server side.
+Besides the status, the content can take form of any Class, which are generally DTO objects that specifically only contain the necessary fields, that the client needs.
 
 # API
 
