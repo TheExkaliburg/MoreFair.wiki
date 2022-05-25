@@ -15,10 +15,10 @@ let stompClient = Stomp.over(socket);
 stompClient.connect({},() => connectCallback(), () => disconnectCallback());
 ```
 
-After the connection, the client subscribes to destinations on the client side. These destinations are broadly split up in 3 categories.
+After the connection, the client subscribes to destinations on the client side. These destinations are broadly split into 3 categories.
 
 ### Topic - Destinations
-These destinations start with `/topic/...`, and generally identify that the server openly broadcasts information to all users. For example, the ladder-heartbeat and new chat-messages. But while the client subscribes to the destination, the TopicSubscriptionInterceptor can check the prerequisites for that topic and deny the user access by canceling the subscription. 
+These destinations start with `/topic/...`, and generally identify that the server openly broadcasts information to all users. For example, the ladder-heartbeat and new chat-messages. But while the client subscribes to the destination, the TopicSubscriptionInterceptor can check the prerequisites for that topic and deny the user access by cancelling the subscription. 
 
 ### Queue - Destinations
 These destinations start with `/queue/...`, and generally identify that the server privately sends information back to the user. Generally these either natively identify the user by their UserPrincipal, or get identified by their account-uuid to send private events. We decide in this project between stomp-native private channels, and pseudo-private channel.
@@ -41,7 +41,7 @@ The pseudo-private destinations are used if there are regular/irregular updates 
 </details>
 
 ### App - Destinations
-These destinations start with `/app/...`, and identify that the server accepts messages here. This means that the user cannot subscribe and listen to these destinations, but send information to them, like chat-messages or game-events.
+These destinations start with `/app/...`, and identify that the server accepts messages here. This means that the user cannot subscribe and listen to these destinations. They can only send information to them, like chat-messages or game-events.
 
 For better understanding i recommend the entire chapter 4.4 of the Spring Web socket documentation, but specifically [4.4.5 Flow of Messages](https://docs.spring.io/spring-framework/docs/current/reference/html/web.html#websocket-stomp-message-flow).
 
@@ -59,8 +59,14 @@ Most of the fields in the Message Classes are Strings, since the backend doesn't
 
 ### WSMessageAnswer
 
-This is generally used to send messages back to the client. Since most of the answers are generated directly in combination of the call, we use an `HttpStatus` to signal if the message was well received or if there were any problems server side.
+This is generally used to send messages back the stomp-private way. Since most of the answers are generated directly in combination of the call, we use an `HttpStatus` to signal if the message was well received or if there were any problems server side.
 Besides the status, the content can take form of any Class, which are generally DTO objects that specifically only contain the necessary fields, that the client needs.
+
+### WSUtils
+
+WSUtils consist out of 2 very important functions (with a variety of overloads):
+- `convertAndSendToUser(SimpMessageHeaderAccessor sha, String dest, Object content)` takes the sha, reads out the UserPrincipal and sends a new WSMessageAnwser in JSON format with the content to the target destination (f.e. `/queue/chat/` for the initial chat-messages)
+- `convertAndSendToAll(String dest, Object content)` takes the destination and just plainly sends the Object in a JSON format without the WSMessageAnwser wrapper to the target destination (f.e. `/topic/chat/1` for the messages in Chat 1) 
 
 # API
 
