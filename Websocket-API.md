@@ -32,6 +32,14 @@ Since you can use `/topic/...` as a way to target destinations publicly, we can 
 The stomp-private destinations are commonly used to be able to react to a message, since you can use the UserPrincipal to target that specific channel, which you commonly have access to in the controller-classes.
 The pseudo-private destinations are used if there are regular/irregular updates about events, that are not meant for public to see and don't need the UserPrincipal, since the uuid of the account is enough to target that specific client.
 
+<details>
+  <summary>pseudo-private vs. stomp-private with caching UserPrincipals</summary>
+
+  We could also cache the UserPrincipal at the very start, when the first contact between client and server gets created, and use that to later figure out which UserPrincipal needs to be addressed for a given user.
+
+  Since some people have the game open in different tabs, a cached map with the uuid as key and the UserPrincipal as value, would overwrite the original UserPrincipal and make the old tab incapable of receiving private messages. In contrary, with pseudo-private both clients would just connect to the same pseudo-private destination and get the same private messages.
+</details>
+
 ### App - Destinations
 These destinations start with `/app/...`, and identify that the server accepts messages here. This means that the user cannot subscribe and listen to these destinations, but send information to them, like chat-messages or game-events.
 
