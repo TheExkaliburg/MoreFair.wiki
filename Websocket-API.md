@@ -28,3 +28,24 @@ These destinations start with `/app/...`, and identify that the server accepts m
 
 For better understanding i recommend the entire chapter 4.4 of the Spring Web socket documentation, but specifically [4.4.5 Flow of Messages](https://docs.spring.io/spring-framework/docs/current/reference/html/web.html#websocket-stomp-message-flow).
 
+# Messages
+
+<img src="https://user-images.githubusercontent.com/34279353/170174816-1537b787-fca7-4690-9370-fec2f60399e5.png" width="600"/>
+
+
+### WSMessage
+
+Generally the API takes one type of Messages that's called a WSMessage. The WSMessage can have be #
+
+### WSMessageAnswer
+
+# API
+
+The API-interface can be identified by the `@MessageMapping(value = "/topic/destination")`-Annotations in the Controller Classes.
+
+## FairController
+
+### /info
+
+
+
