@@ -17,11 +17,13 @@ stompClient.connect({},() => connectCallback(), () => disconnectCallback());
 
 After the connection, the client subscribes to destinations on the client side. These destinations are broadly split up in 3 categories.
 
+### Topic - Destinations
+These destinations start with `/topic/...`, and generally identify that the server openly broadcasts information to all users. For example, the ladder-heartbeat and new chat-messages. But while the client subscribes to the destination, the TopicSubscriptionInterceptor can check the prerequisites for that topic and deny the user access by canceling the subscription. 
+
 ### Queue - Destinations
 These destinations start with `/queue/...`, and generally identify that the server privately sends information back to the user. Generally these either natively identify the user by their UserPrincipal, or get identified by their account-uuid to send private events.
 
-### Topic - Destinations
-These destinations start with `/topic/...`, and generally identify that the server openly broadcasts information to all users. For example, the ladder-heartbeat and new chat-messages. But while the client subscribes to the destination, the TopicSubscriptionInterceptor can check the prerequisites for that topic and deny the user access by canceling the subscription. 
+If the client targets a queue destination, it is not any different from the topic destination, to be able to receive the data privately, the destination must be derived to `/user/queue/...`, for stomp to setup the private channel
 
 ### App - Destinations
 These destinations start with `/app/...`, and identify that the server accepts messages here. This means that the user cannot subscribe and listen to these destinations, but send information to them, like chat-messages or game-events.
@@ -53,5 +55,5 @@ The API-interface can be identified by the `@MessageMapping(value = "/topic/dest
 
 ### /info
 
-
+Is used to get general information about the game, such as the minimum requirements for promote, the biggest Asshole
 
