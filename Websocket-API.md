@@ -10,13 +10,11 @@
 
 ### app/account/login
 
-### app/account/name
+### app/account/rename
 
-## [[Topic-Destinations:|Websocket#Topic---Destinations]]
+## [[Private-Destinations:|Websocket#Private---Destinations]]
 
-## [[Queue-Destinations:|Websocket#Queue---Destinations]]
-
-### queue
+### queue/account/login
 
 # GameController
 
@@ -34,13 +32,33 @@
 
 ### app/game/autopromote
 
+## [[Topic-Destinations:|Websocket#Topic---Destinations]]
+
+### topic/game/events
+
+## [[Private-Destinations:|Websocket#Private---Destinations]]
+
+### queue/game/init
+
+### private/game/
+
 # ChatController
 
 ## [[App-Destinations:|Websocket#App---Destinations]]
 
 ### app/chat/init/{number}
 
-### app/chat/post/{number}
+### app/chat/{number}
+
+## [[Topic-Destinations:|Websocket#Topic---Destinations]]
+
+### topic/chat/events/{number}
+
+## [[Private-Destinations:|Websocket#Private---Destinations]]
+
+### queue/chat/init
+
+### private/chat/prompt
 
 # ModerationController
 
@@ -59,3 +77,13 @@
 ### app/mod/confirm/{id}
 
 ### app/mod/mod/{id}
+
+## [[Topic-Destinations:|Websocket#Topic---Destinations]]
+
+### topic/mod/chat/events
+
+### topic/mod/events
+
+## [[Private-Destinations:|Websocket#Private---Destinations]]
+
+### queue/mod/chat/init
