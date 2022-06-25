@@ -20,7 +20,7 @@ After the connection, the client subscribes to destinations on the client side. 
 ### Topic - Destinations
 These destinations start with `/topic/...`, and generally identify that the server openly broadcasts information to all users. For example, the ladder-heartbeat and new chat-messages. But while the client subscribes to the destination, the TopicSubscriptionInterceptor can check the prerequisites for that topic and deny the user access by cancelling the subscription. 
 
-### Queue - Destinations
+### Private - Destinations
 These destinations start with `/queue/...`, and generally identify that the server privately sends information back to the user. Generally these either natively identify the user by their UserPrincipal, or get identified by their account-uuid to send private events. We decide in this project between stomp-native private channels, and pseudo-private channel.
 
 #### stomp-private
