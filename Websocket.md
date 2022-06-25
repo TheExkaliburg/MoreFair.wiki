@@ -68,13 +68,3 @@ WSUtils consist out of 2 very important functions (with a variety of overloads):
 - `convertAndSendToUser(SimpMessageHeaderAccessor sha, String dest, Object content)` takes the sha, reads out the UserPrincipal and sends a new WSMessageAnwser in JSON format with the content to the target destination (f.e. `/queue/chat/` for the initial chat-messages)
 - `convertAndSendToAll(String dest, Object content)` takes the destination and just plainly sends the Object in a JSON format without the WSMessageAnwser wrapper to the target destination (f.e. `/topic/chat/1` for the messages in Chat 1) 
 
-# API
-
-The API-interface can be identified by the `@MessageMapping(value = "/topic/destination")`-Annotations in the Controller Classes.
-
-## FairController
-
-### /info
-
-Is used to get general information about the game, such as the minimum requirements for promote, the biggest Asshole
-
