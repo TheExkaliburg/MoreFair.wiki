@@ -6,7 +6,7 @@
 
 ## [[Private-Destinations:|Websocket#Private---Destinations]]
 
-### queue/info
+### user/queue/info
 
 # AccountController
 
@@ -18,7 +18,7 @@
 
 ## [[Private-Destinations:|Websocket#Private---Destinations]]
 
-### queue/account/login
+### user/queue/account/login
 
 # GameController
 
@@ -42,7 +42,7 @@
 
 ## [[Private-Destinations:|Websocket#Private---Destinations]]
 
-### queue/game/init
+### user/queue/game/init
 
 ### private/game/events
 
@@ -60,7 +60,7 @@
 
 ## [[Private-Destinations:|Websocket#Private---Destinations]]
 
-### queue/chat/init
+### user/queue/chat/init
 
 ### private/chat/prompt
 
@@ -90,4 +90,4 @@
 
 ## [[Private-Destinations:|Websocket#Private---Destinations]]
 
-### queue/mod/chat/init
+### user/queue/mod/chat/init
