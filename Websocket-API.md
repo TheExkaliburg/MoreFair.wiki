@@ -4,6 +4,10 @@
 
 ### app/info
 
+## [[Private-Destinations:|Websocket#Private---Destinations]]
+
+### queue/info
+
 # AccountController
 
 ## [[App-Destinations:|Websocket#App---Destinations]]
