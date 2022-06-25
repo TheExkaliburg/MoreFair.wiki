@@ -4,46 +4,62 @@ The API-interface can be identified by the `@MessageMapping(value = "/topic/dest
 
 ## FairController
 
-### /info
+### [[App-Destinations:|Websocket#App---Destinations]]
+
+#### app/info
 
 ## AccountController
 
-### app/account/login
+### [[App-Destinations:|Websocket#App---Destinations]]
 
-### app/account/name
+#### app/account/login
+
+#### app/account/name
+
+### [[Topic-Destinations:|Websocket#Topic---Destinations]]
+
+### [[Queue-Destinations:|Websocket#Queue---Destinations]]
+
+#### queue
 
 ## GameController
 
-### app/game/init/{number}
+### [[App-Destinations:|Websocket#App---Destinations]]
 
-### app/game/bias
+#### app/game/init/{number}
 
-### app/game/multi
+#### app/game/bias
 
-### app/game/vinegar
+#### app/game/multi
 
-### app/game/promote
+#### app/game/vinegar
 
-### app/game/autopromote
+#### app/game/promote
+
+#### app/game/autopromote
 
 ## ChatController
 
-### app/chat/init/{number}
+### [[App-Destinations:|Websocket#App---Destinations]]
 
-### app/chat/post/{number}
+#### app/chat/init/{number}
+
+#### app/chat/post/{number}
 
 ## ModerationController
 
-### app/mod/chat/init
+### [[App-Destinations:|Websocket#App---Destinations]]
 
-### app/mod/ban/{id}
+#### app/mod/chat/init
 
-### app/mod/mute/{id}
+#### app/mod/ban/{id}
 
-### app/mod/free/{id}
+#### app/mod/mute/{id}
 
-### app/mod/rename/{id}
+#### app/mod/free/{id}
 
-### app/mod/confirm/{id}
+#### app/mod/rename/{id}
 
-### app/mod/mod/{id}
+#### app/mod/confirm/{id}
+
+#### app/mod/mod/{id}
