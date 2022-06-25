@@ -44,7 +44,7 @@
 
 ### queue/game/init
 
-### private/game/
+### private/game/events
 
 # ChatController
 
