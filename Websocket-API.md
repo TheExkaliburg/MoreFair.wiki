@@ -1,65 +1,61 @@
-# API
+# FairController
 
-The API-interface can be identified by the `@MessageMapping(value = "/topic/destination")`-Annotations in the Controller Classes.
+## [[App-Destinations:|Websocket#App---Destinations]]
 
-## FairController
+### app/info
 
-### [[App-Destinations:|Websocket#App---Destinations]]
+# AccountController
 
-#### app/info
+## [[App-Destinations:|Websocket#App---Destinations]]
 
-## AccountController
+### app/account/login
 
-### [[App-Destinations:|Websocket#App---Destinations]]
+### app/account/name
 
-#### app/account/login
+## [[Topic-Destinations:|Websocket#Topic---Destinations]]
 
-#### app/account/name
+## [[Queue-Destinations:|Websocket#Queue---Destinations]]
 
-### [[Topic-Destinations:|Websocket#Topic---Destinations]]
+### queue
 
-### [[Queue-Destinations:|Websocket#Queue---Destinations]]
+# GameController
 
-#### queue
+## [[App-Destinations:|Websocket#App---Destinations]]
 
-## GameController
+### app/game/init/{number}
 
-### [[App-Destinations:|Websocket#App---Destinations]]
+### app/game/bias
 
-#### app/game/init/{number}
+### app/game/multi
 
-#### app/game/bias
+### app/game/vinegar
 
-#### app/game/multi
+### app/game/promote
 
-#### app/game/vinegar
+### app/game/autopromote
 
-#### app/game/promote
+# ChatController
 
-#### app/game/autopromote
+## [[App-Destinations:|Websocket#App---Destinations]]
 
-## ChatController
+### app/chat/init/{number}
 
-### [[App-Destinations:|Websocket#App---Destinations]]
+### app/chat/post/{number}
 
-#### app/chat/init/{number}
+# ModerationController
 
-#### app/chat/post/{number}
+## [[App-Destinations:|Websocket#App---Destinations]]
 
-## ModerationController
+### app/mod/chat/init
 
-### [[App-Destinations:|Websocket#App---Destinations]]
+### app/mod/ban/{id}
 
-#### app/mod/chat/init
+### app/mod/mute/{id}
 
-#### app/mod/ban/{id}
+### app/mod/free/{id}
 
-#### app/mod/mute/{id}
+### app/mod/rename/{id}
 
-#### app/mod/free/{id}
+### app/mod/confirm/{id}
 
-#### app/mod/rename/{id}
-
-#### app/mod/confirm/{id}
-
-#### app/mod/mod/{id}
+### app/mod/mod/{id}
