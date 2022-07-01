@@ -78,7 +78,7 @@
 
 ### /app/mod/rename/{id}
 
-### /app/mod/confirm/{id}
+### /app/mod/prompt/{id}
 
 ### /app/mod/mod/{id}
 
